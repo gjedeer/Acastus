@@ -1,5 +1,8 @@
 package name.gdr.acastus_photon;
 
+import android.util.Log;
+
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -13,6 +16,7 @@ import java.net.URL;
  * Author: Daniel Barnett
  */
 public class MakeAPIRequest {
+    final String LOG_TAG = "acastus_photon.MakeAPIRequest";
 
     /**
      * Fetch search results json object.
@@ -29,9 +33,11 @@ public class MakeAPIRequest {
         urlConnection.setRequestMethod("GET");
         urlConnection.setReadTimeout(10000 /* milliseconds */);
         urlConnection.setConnectTimeout(15000 /* milliseconds */);
-        urlConnection.setDoOutput(true);
+        //urlConnection.setDoOutput(true);
+	urlConnection.setRequestProperty("Accept-Language", "en-US,en;q=0.5");
         urlConnection.connect();
-        BufferedReader br = new BufferedReader(new InputStreamReader(url.openStream()));
+        BufferedReader br = new BufferedReader(new InputStreamReader(urlConnection.getInputStream()));
+        //BufferedReader br = new BufferedReader(new InputStreamReader(url.openStream()));
         String jsonString;
         StringBuilder sb = new StringBuilder();
         String line;
@@ -40,7 +46,14 @@ public class MakeAPIRequest {
         }
         br.close();
         jsonString = sb.toString();
-        return new JSONObject(jsonString);
+	Log.d(LOG_TAG, "Got JSON: " + jsonString);
+        JSONObject rv = new JSONObject(jsonString);
+        rv.put("sourceUrl", searchQuery);
+
+	JSONArray features = rv.getJSONArray("features");
+
+        Log.i(LOG_TAG, "Got " + features.length() + " results from " + searchQuery);
+        return rv;
     }
 
     /**

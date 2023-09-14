@@ -657,6 +657,9 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             updateRecentsList();
             return;
         }
+
+	Log.d(LOG_TAG, "updateResultsList() reporting, sending " + labels.size() + " labels");
+
         String[] data;
         data = labels.toArray(new String[labels.size()]);  // terms is a List<String>
         updateList(data);
@@ -804,7 +807,7 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
     /**
      * Fill lists.
      *
-     * @param object the object
+     * @param object the object returned from API
      * @throws JSONException the json exception
      */
     void fillLists(JSONObject object) throws JSONException {
@@ -876,6 +879,8 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             String thisLabel = tempNode.getLabel(useLocation, kilometers, curLat, curLon, geoLocation);
             labels.add(thisLabel);
         }
+
+	Log.d(LOG_TAG, "Got " + array.length() + " objs from JSON, transformed into " + lookupList.size() + " nodes, " + labels.size() + " labels");
     }
 
     /**
@@ -924,8 +929,8 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
         } else {
             searchQuery = serverAddress + "?q=" + input;
         }
-        System.out.println(searchQuery);
         searchQuery = searchQuery.replace(' ', '+');
+        Log.i(LOG_TAG, "Sending query to " + searchQuery);
 
         return searchQuery;
     }
