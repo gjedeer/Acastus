@@ -38,8 +38,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException; 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -924,12 +926,12 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             }
         }
         String searchQuery;
+	String encodedInput = URLEncoder.encode(input, "UTF-8");
         if (useLocation) {
-            searchQuery = serverAddress + "?" + "lat=" + curLat + "&lon=" + curLon + "&location_bias_scale=20" + "&q=" + input;
+            searchQuery = serverAddress + "?" + "lat=" + curLat + "&lon=" + curLon + "&location_bias_scale=20" + "&q=" + encodedInput;
         } else {
-            searchQuery = serverAddress + "?q=" + input;
+            searchQuery = serverAddress + "?q=" + encodedInput;
         }
-        searchQuery = searchQuery.replace(' ', '+');
 	if (BuildConfig.DEBUG) {
             Log.d(LOG_TAG, "Sending query to " + searchQuery);
 	}
