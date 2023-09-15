@@ -930,7 +930,9 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             searchQuery = serverAddress + "?q=" + input;
         }
         searchQuery = searchQuery.replace(' ', '+');
-        Log.i(LOG_TAG, "Sending query to " + searchQuery);
+	if (BuildConfig.DEBUG) {
+            Log.d(LOG_TAG, "Sending query to " + searchQuery);
+	}
 
         return searchQuery;
     }

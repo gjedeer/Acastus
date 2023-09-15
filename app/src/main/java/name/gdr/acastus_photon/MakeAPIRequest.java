@@ -46,13 +46,17 @@ public class MakeAPIRequest {
         }
         br.close();
         jsonString = sb.toString();
-	Log.d(LOG_TAG, "Got JSON: " + jsonString);
+	if (BuildConfig.DEBUG) {
+	    Log.d(LOG_TAG, "Got JSON: " + jsonString);
+	}
         JSONObject rv = new JSONObject(jsonString);
         rv.put("sourceUrl", searchQuery);
 
 	JSONArray features = rv.getJSONArray("features");
 
-        Log.i(LOG_TAG, "Got " + features.length() + " results from " + searchQuery);
+	if (BuildConfig.DEBUG) {
+            Log.i(LOG_TAG, "Got " + features.length() + " results from " + searchQuery);
+	}
         return rv;
     }
 
