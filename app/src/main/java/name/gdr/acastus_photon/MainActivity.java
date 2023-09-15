@@ -928,14 +928,14 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
         String searchQuery;
         try {
             String encodedInput = URLEncoder.encode(input, "UTF-8");
+            if (useLocation) {
+                searchQuery = serverAddress + "?" + "lat=" + curLat + "&lon=" + curLon + "&location_bias_scale=20" + "&q=" + encodedInput;
+            } else {
+                searchQuery = serverAddress + "?q=" + encodedInput;
+            }
         } catch (UnsupportedEncodingException e) {
             Log.e(LOG_TAG, "Error encoding search query");
             return null;
-        }
-        if (useLocation) {
-            searchQuery = serverAddress + "?" + "lat=" + curLat + "&lon=" + curLon + "&location_bias_scale=20" + "&q=" + encodedInput;
-        } else {
-            searchQuery = serverAddress + "?q=" + encodedInput;
         }
         if (BuildConfig.DEBUG) {
             Log.d(LOG_TAG, "Sending query to " + searchQuery);
