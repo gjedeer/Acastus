@@ -882,7 +882,7 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             labels.add(thisLabel);
         }
 
-	Log.d(LOG_TAG, "Got " + array.length() + " objs from JSON, transformed into " + lookupList.size() + " nodes, " + labels.size() + " labels");
+        Log.d(LOG_TAG, "Got " + array.length() + " objs from JSON, transformed into " + lookupList.size() + " nodes, " + labels.size() + " labels");
     }
 
     /**
@@ -926,15 +926,20 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             }
         }
         String searchQuery;
-	String encodedInput = URLEncoder.encode(input, "UTF-8");
+        try {
+            String encodedInput = URLEncoder.encode(input, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            Log.e(LOG_TAG, "Error encoding search query");
+            return null;
+        }
         if (useLocation) {
             searchQuery = serverAddress + "?" + "lat=" + curLat + "&lon=" + curLon + "&location_bias_scale=20" + "&q=" + encodedInput;
         } else {
             searchQuery = serverAddress + "?q=" + encodedInput;
         }
-	if (BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             Log.d(LOG_TAG, "Sending query to " + searchQuery);
-	}
+        }
 
         return searchQuery;
     }
