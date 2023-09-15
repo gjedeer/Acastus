@@ -38,8 +38,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException; 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -880,7 +882,7 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             labels.add(thisLabel);
         }
 
-	Log.d(LOG_TAG, "Got " + array.length() + " objs from JSON, transformed into " + lookupList.size() + " nodes, " + labels.size() + " labels");
+        Log.d(LOG_TAG, "Got " + array.length() + " objs from JSON, transformed into " + lookupList.size() + " nodes, " + labels.size() + " labels");
     }
 
     /**
@@ -924,15 +926,20 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
             }
         }
         String searchQuery;
-        if (useLocation) {
-            searchQuery = serverAddress + "?" + "lat=" + curLat + "&lon=" + curLon + "&location_bias_scale=20" + "&q=" + input;
-        } else {
-            searchQuery = serverAddress + "?q=" + input;
+        try {
+            String encodedInput = URLEncoder.encode(input, "UTF-8");
+            if (useLocation) {
+                searchQuery = serverAddress + "?" + "lat=" + curLat + "&lon=" + curLon + "&location_bias_scale=20" + "&q=" + encodedInput;
+            } else {
+                searchQuery = serverAddress + "?q=" + encodedInput;
+            }
+        } catch (UnsupportedEncodingException e) {
+            Log.e(LOG_TAG, "Error encoding search query");
+            return null;
         }
-        searchQuery = searchQuery.replace(' ', '+');
-	if (BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG) {
             Log.d(LOG_TAG, "Sending query to " + searchQuery);
-	}
+        }
 
         return searchQuery;
     }
