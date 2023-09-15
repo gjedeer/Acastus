@@ -32,14 +32,6 @@ Details on setting up your own Photon instance are here: https://github.com/komo
 
 Acastus is the son of Pelias in Greek mythology and using this name for my fork doesn't make sense, but who cares.
 
----
-
-Daniel welcomes donations:
-
-[Bitcoin](https://blockchain.info/address/1NjjuTxXm3ezpnVUGk4VmdEZUcym3SKZ8z)
-
-[PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=VTUD5XRYMT686&lc=US&item_name=Acastus&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted)
-
 ----
 
 Some apps from f-droid.org that are compatible with Acastus
