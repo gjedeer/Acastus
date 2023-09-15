@@ -9,8 +9,9 @@ android {
         minSdkVersion 19
         //noinspection ExpiredTargetSdkVersion
         targetSdkVersion 29
-        versionCode 27
-        versionName "1.27"
+        versionCode 28
+        versionName "1.28"
+        // 1.28 : #29 Adapt to Photon API changes
         // 1.27 : 2023-04-19 Translation updates: en, it, ru; added "✉➡🌍" to app title
         // 1.26 : #21 Bugfix Search from Android-Addressbook: housenumber,zipcopde interpreted as lat/lon
         // 1.25 : #13 GPS energy efficiency, #19 Fixed Settings-Server icon, New translation cs
