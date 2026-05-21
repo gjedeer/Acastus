@@ -430,47 +430,44 @@ public class MainActivity extends AppCompatActivity implements LocationAvailable
     /**
      * Handle intent.
      */
-    private void handleIntent() {
-        intent = getIntent();
-        if (intent != null) {
-            action = intent.getAction();
-            String schema = intent.getScheme();
-            isPickGeo = (Intent.ACTION_PICK.compareTo(action) == 0) && (schema != null) && ("geo".compareTo(schema) == 0);
-
-            Uri uri = intent.getData();
-            if (uri != null) {
-                GeoUri parser = new GeoUri(GeoUri.OPT_DEFAULT);
-                IGeoPointInfo geo = parser.fromUri(uri.toString());
-                if (geo != null) {
-                    if (!GeoPointDto.isEmpty(geo) && (!isPickGeo)) {
-                        // non-fuzzy-geo that already has lat/lon
-                        forwardLocation(action, intent.getType(), geo.getLatitude(), geo.getLongitude(), geo.getName());
-                        finish();
-                        return;
-                    } else if (geo.getName() != null) {
-                        // fuzzy geo with seach-query and without lat/lon
-                        mustForwardGeo = true;
-                        searchText.setText(geo.getName());
-                        startSearch();
-                    }
-                }
+private void handleIntent() {
+    intent = getIntent();
+    if (intent != null) {
+        action = intent.getAction();
+        String schema = intent.getScheme();
+        isPickGeo = (Intent.ACTION_PICK.compareTo(action) == 0) && (schema != null) && ("geo".compareTo(schema) == 0);
+    
+        Uri uri = intent.getData();
+        if (uri != null) {
+            GeoUri parser = new GeoUri(GeoUri.OPT_DEFAULT);
+            IGeoPointInfo geo = parser.fromUri(uri.toString());
+            if (geo != null && !GeoPointDto.isEmpty(geo)) {
+                forwardLocation(action, intent.getType(), geo.getLatitude(), geo.getLongitude(), geo.getName());
+                finish();
+                return;
+            } else if (geo.getName() != null) {
+                mustForwardGeo = true;
+                searchText.setText(geo.getName());
+                startSearch();
             }
-            if (action != null) {
-                type = intent.getType();
-                if (Intent.ACTION_SEND.equals(action) && type != null) {
-                    if ("text/plain".equals(type)) {
-                        handleSendText(intent); // Handle text being sent
-                    }
-                } else if (Intent.ACTION_VIEW.equals(action)) {
-                    handleActionView(intent);
-                } else {
-                    if (isPickGeo) {
-                        handlePickGeoInit();
-                    }
+        }
+    
+        if (action != null) {
+            type = intent.getType();
+            if (Intent.ACTION_SEND.equals(action) && type != null) {
+                if ("text/plain".equals(type)) {
+                    handleSendText(intent); // Handle text being sent
+                }
+            } else if (Intent.ACTION_VIEW.equals(action)) {
+                handleActionView(intent);
+            } else {
+                if (isPickGeo) {
+                    handlePickGeoInit();
                 }
             }
         }
     }
+}
 
     private void forwardLocation(String action, String type, double latitude, double longitude, String name) {
         String uri = getAdressUrl(latitude, longitude, name);
